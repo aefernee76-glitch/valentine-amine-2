@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will you be my Valentine? 💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffdde1 0, #ee9ca7 40%, #ff758c 100%);
+      color: #2b2b2b;
+    }
+
+    .card {
+      background: #fff;
+      padding: 2.5rem 2.8rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "💘";
+      position: absolute;
+      font-size: 4rem;
+      opacity: 0.12;
+      top: -10px;
+      right: 18px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 1.8rem;
+      color: #555;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    #yesBtn {
+      background: #ff4b6e;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(255, 75, 110, 0.4);
+    }
+
+    #yesBtn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(255, 75, 110, 0.55);
+    }
+
+    #noBtn {
+      background: #f1f1f1;
+      color: #444;
+      position: relative;
+    }
+
+    #noBtn:hover {
+      background: #e4e4e4;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .final-message {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .sub-message {
+      font-size: 0.98rem;
+      color: #666;
+      margin-bottom: 1.4rem;
+    }
+
+    .emoji {
+      font-size: 2.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .floating-heart {
+      position: fixed;
+      font-size: 1.4rem;
+      animation: floatUp 1.8s ease-out forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-80px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div id="questionView">
+      <h1>Will you be my Valentine? 🥺</h1>
+      <p>I promise unlimited hugs, memes, and bad jokes.</p>
+      <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😈</button>
+      </div>
+    </div>
+
+    <div id="answerView" class="hidden">
+      <div class="emoji">💞</div>
+      <div class="final-message">Yaaay! I knew it. 💘</div>
+      <div class="sub-message">
+        Screenshot this and send it to me—no backing out now.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const questionView = document.getElementById("questionView");
+    const answerView = document.getElementById("answerView");
+    const card = document.getElementById("card");
+
+    let moveCount = 0;
+
+    function randomPositionWithinCard() {
+      const rect = card.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const padding = 20;
+
+      const maxX = rect.width - btnRect.width - padding;
+      const maxY = rect.height - btnRect.height - padding;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", () => {
+      moveCount++;
+      if (moveCount < 6) {
+        randomPositionWithinCard();
+      } else {
+        noBtn.textContent = "You can't say no 😏";
+        noBtn.disabled = true;
+      }
+    });
+
+    noBtn.addEventListener("click
